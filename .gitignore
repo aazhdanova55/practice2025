@@ -1,0 +1,13 @@
+cat > .gitignore << EOF
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+.vscode/
+*.code-workspace
+.DS_Store
+**/.DS_Store
+*.dotnet
+EOF
