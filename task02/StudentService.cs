@@ -36,7 +36,7 @@ public class StudentService
             });
         var bestFaculty = facultyGrade
             .OrderByDescending(x => x.Average)
-            .First();
+            .FirstOrDefault();
         return bestFaculty.Faculty;
     }
 }
