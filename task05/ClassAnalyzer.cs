@@ -8,6 +8,8 @@ public class ClassAnalyzer
     private Type _type;
     public ClassAnalyzer(Type type)
     {
+        if (type == null)
+            throw new ArgumentNullException(nameof(type), "type не может быть null");
         _type = type;
     }
     public IEnumerable<string> GetPublicMethods()
@@ -17,6 +19,8 @@ public class ClassAnalyzer
     }
     public IEnumerable<string> GetMethodParams(string methodName)
     {
+        if (methodName == null)
+            throw new ArgumentNullException(nameof(methodName), "methodName не может быть null");
         var method = _type.GetMethod(methodName);
         if (method == null)
             return Enumerable.Empty<string>();
@@ -37,6 +41,6 @@ public class ClassAnalyzer
     }
     public bool HasAttribute<T>() where T : Attribute
     {
-        return _type.GetCustomAttribute<T>() != null;
+        return _type.IsDefined(typeof(T), false);
     }
 }
