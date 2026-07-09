@@ -1,4 +1,5 @@
 using System;
+[AttributeUsage(AttributeTargets.Class)]
 public class VersionAttribute : Attribute
 {
     public int Major { get; }
