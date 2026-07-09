@@ -1,0 +1,20 @@
+cat > .gitignore << 'EOF'
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Mac
+.DS_Store
+**/.DS_Store
+
+# dotnet tools
+*.dotnet
+EOF
