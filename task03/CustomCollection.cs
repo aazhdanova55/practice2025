@@ -19,6 +19,9 @@ public class CustomCollection<T> : IEnumerable<T>
     }
     public static IEnumerable<int> GenerateSequence(int start, int count)
     {
+        if (count<0)
+            throw new ArgumentOutOfRangeException(nameof(count));
+
         for (int i = 0; i < count; i++)
         {
             yield return (start + i);
@@ -26,6 +29,11 @@ public class CustomCollection<T> : IEnumerable<T>
     }
     public IEnumerable<T> FilterAndSort(Func<T, bool> predicate, Func<T, IComparable> keySelector)
     {
+        if (predicate == null)
+            throw new ArgumentNullException(nameof(predicate), "predicate не может быть null");
+
+        if (keySelector == null)
+            throw new ArgumentNullException(nameof(keySelector), "keySelector не может быть null");
         var result = _items.Where(predicate); 
         return result.OrderBy(keySelector); 
     }
