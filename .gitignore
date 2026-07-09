@@ -1,0 +1,12 @@
+echo "# .NET build output" > .gitignore
+echo "bin/" >> .gitignore
+echo "obj/" >> .gitignore
+echo "*.user" >> .gitignore
+echo "*.suo" >> .gitignore
+echo "*.userprefs" >> .gitignore
+echo "*.sln.docstates" >> .gitignore
+echo ".vscode/" >> .gitignore
+echo "*.code-workspace" >> .gitignore
+echo ".DS_Store" >> .gitignore
+echo "**/.DS_Store" >> .gitignore
+echo "*.dotnet" >> .gitignore
