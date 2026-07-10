@@ -9,14 +9,21 @@ public class Program
     {
         string path = args[0];
 
-        if (!File.Exists(path))
+        Assembly ddl;
+        try
+        {
+            ddl = Assembly.LoadFrom(path);
+        }
+        catch (FileNotFoundException)
         {
             Console.WriteLine($"Файл не найден: {path}");
             return;
         }
-
-        var ddl = Assembly.LoadFrom(path);
-
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка загрузки DLL: {ex.Message}");
+            return;
+        }
         Console.WriteLine($"МЕТАДАННЫЕ БИБЛИОТЕКИ");
 
         foreach (var type in ddl.GetTypes())
@@ -34,7 +41,7 @@ public class Program
                     }
                 }
 
-                var constructors = type.GetConstructors();
+                var constructors = type.GetConstructors(BindingFlags.Public | BindingFlags.Instance);
                 if (constructors.Count() > 0)
                 {
                     foreach (var c in constructors)
@@ -44,7 +51,7 @@ public class Program
                     }
                 }
 
-                var methods = type.GetMethods();
+                var methods = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
                 if (methods.Count() > 0)
                 {
                     foreach (var m in methods)
