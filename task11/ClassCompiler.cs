@@ -22,6 +22,15 @@ public static class ClassCompiler
 
         using var memoryStream = new MemoryStream();
         var result = compilation.Emit(memoryStream);
+        if (!result.Success)
+        {
+            var errors = result.Diagnostics
+                .Where(d => d.Severity == Microsoft.CodeAnalysis.DiagnosticSeverity.Error)
+                .Select(d => d.ToString());
+
+            throw new InvalidOperationException(
+                $"Ошибка компиляции:\n{string.Join("\n", errors)}");
+        }
         memoryStream.Position = 0;
         return Assembly.Load(memoryStream.ToArray());
     }
