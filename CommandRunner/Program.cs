@@ -7,7 +7,26 @@ public class Program
     public static void Main(string[] args)
     {
         string ddlpath = Path.Combine(Environment.CurrentDirectory, "FileSystemCommands.dll");
-        var ddl = Assembly.LoadFrom(ddlpath);
+        Assembly ddl = null;
+        try
+        {
+            ddl = Assembly.LoadFrom(ddlpath);
+        }
+        catch (FileNotFoundException ex)
+        {
+            Console.WriteLine($"Библиотека не найдена: {dllpath}");
+            return;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка загрузки DLL: {ex.Message}");
+            return;
+        }
+        if (ddl == null)
+        {
+            Console.WriteLine("Не удалось загрузить библиотеку.");
+            return;
+        }
         foreach (var type in ddl.GetTypes())
         {
             if (typeof(ICommand).IsAssignableFrom(type) && !type.IsInterface)
@@ -16,10 +35,11 @@ public class Program
                 {
                     string path = ".";
                     if (args.Length > 0) path = args[0];
-                    var command = new DirectorySizeCommand(path);
+                    var command = (ICommand)Activator.CreateInstance(type, path);
                     command.Execute();
-                    Console.WriteLine($"Команда {type.Name} выполнена\n");
-                    Console.WriteLine($"Размер папки: {command.Size}");
+
+                    Console.WriteLine($"Команда {type.Name} выполнена");
+                    Console.WriteLine($"Размер папки: {((DirectorySizeCommand)command).Size}\n");
                 }
                 else if (type == typeof(FindFilesCommand))
                 {
@@ -27,10 +47,11 @@ public class Program
                     if (args.Length > 0) path = args[0];
                     string mask = "*.*";
                     if (args.Length > 1) mask = args[1];
-                    var command = new FindFilesCommand(path, mask);
+                    var command = (ICommand)Activator.CreateInstance(type, path, mask);
                     command.Execute();
-                    Console.WriteLine($"Команда {type.Name} выполнена\n");
-                    Console.WriteLine($"Найдено файлов: {command.Files.Count}");
+
+                    Console.WriteLine($"Команда {type.Name} выполнена");
+                    Console.WriteLine($"Найдено файлов: {((FindFilesCommand)command).Files.Count}\n");
                 }
 
             }
