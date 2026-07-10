@@ -14,7 +14,7 @@ public class Program
         }
         catch (FileNotFoundException ex)
         {
-            Console.WriteLine($"Библиотека не найдена: {dllpath}");
+            Console.WriteLine($"Библиотека не найдена: {ddlpath}");
             return;
         }
         catch (Exception ex)
