@@ -42,4 +42,23 @@ public static class DefiniteIntegral
         barrier.SignalAndWait();
         return result;
     }
+    public static double SolveSingle(
+        double a,
+        double b,
+        Func<double, double> function,
+        double step)
+    {
+        double sum = 0;
+
+        for (double x = a; x < b;)
+        {
+            double next = Math.Min(x + step, b);
+
+            sum += (function(x) + function(next)) * (next - x) / 2;
+
+            x = next;
+        }
+
+        return sum;
+    }
 }
