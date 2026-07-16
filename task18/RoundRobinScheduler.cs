@@ -31,6 +31,10 @@ public class RoundRobinScheduler : IScheduler
                     "Планировщик не содержит команд.");
 
             ICommand command = _commands.Dequeue();
+            if (command is ILongRunningCommand longCmd && longCmd.IsCompleted)
+            {
+                return command; 
+            }
             _commands.Enqueue(command);
 
             return command;
